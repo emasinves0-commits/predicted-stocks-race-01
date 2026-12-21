@@ -1,0 +1,1 @@
+{"description":"Opening-range breakout bot for the predicted.gg stocks race (make.fun predicted-stocks-race-01)","engines":{"node":">=22"},"license":"MIT","name":"quiet-range-momentum","private":true,"scripts":{"backtest":"node backtest.mjs","bind":"node bind.mjs","bot":"node bot.mjs","test":"node test.mjs"},"type":"module","version":"1.0.0"}

@@ -16,7 +16,12 @@
 // that have already printed; orders are market orders filled by the venue
 // against its own real quotes after its fixed receipt-to-sample delay.
 
+import dns from 'node:dns';
 import { CONFIG, openingRange, targetFrac, applyPortfolioCaps, etMinutes, isRegularSession } from './strategy.mjs';
+
+// Some hosts have no IPv6 route; without this, fetch can time out trying
+// AAAA records first even though IPv4 answers instantly.
+dns.setDefaultResultOrder('ipv4first');
 
 const BASE = (process.env.PREDICTED_API_URL || process.env.CT_API_URL || 'https://predicted.gg').replace(/\/+$/, '');
 const API_KEY = process.env.CT_API_KEY?.trim();

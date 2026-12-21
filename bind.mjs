@@ -11,7 +11,10 @@
 //   COMPETITION_SLUG       default predicted-stocks-race-01
 //   PREDICTED_OUT          default ./PREDICTED.json
 
+import dns from 'node:dns';
 import { createHash } from 'node:crypto';
+
+dns.setDefaultResultOrder('ipv4first');
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
